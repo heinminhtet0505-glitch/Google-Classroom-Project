@@ -1,0 +1,10 @@
+body {
+    background-color: #FFE5B4;
+}
+.info-box{
+	 background-color: rgb(255, 174, 215);
+	 border: 2px solid #c59b63; 
+    border-radius: 12px;     
+    padding: 20px;             
+    max-width: 400px;
+}

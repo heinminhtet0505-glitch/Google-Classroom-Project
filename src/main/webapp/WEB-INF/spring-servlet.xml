@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns
+="http://www.springframework.org/schema/beans"
+xmlns:context="http://www.springframework.org/schema/context"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:mvc="http://www.springframework.org/schema/mvc"
+xsi:schemaLocation="
+http://www.springframework.org/schema/beans
+http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+
+http://www.springframework.org/schema/context
+http://www.springframework.org/schema/context/spring-context-3.0.xsd
+http://www.springframework.org/schema/mvc
+http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
+<context:component-scan base-package="com.spring.controller" />
+<bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+<property name="prefix" value="/WEB-INF/views/"/>
+<property name="suffix" value=".jsp"/>
+</bean>
+
+
+<mvc:annotation-driven />
+
+<!-- Interceptors for CSRF Protection, Session Auth & Role Access Control -->
+<mvc:interceptors>
+    <mvc:interceptor>
+        <mvc:mapping path="/**" />
+        <mvc:exclude-mapping path="/resources/**" />
+        <bean class="com.spring.interceptor.CsrfInterceptor" />
+    </mvc:interceptor>
+    <mvc:interceptor>
+        <mvc:mapping path="/**" />
+        <mvc:exclude-mapping path="/login" />
+        <mvc:exclude-mapping path="/register" />
+        <mvc:exclude-mapping path="/access-denied" />
+        <mvc:exclude-mapping path="/resources/**" />
+        <bean class="com.spring.interceptor.AuthInterceptor" />
+    </mvc:interceptor>
+</mvc:interceptors>
+
+<bean class="org.springframework.context.support.ResourceBundleMessageSource"
+id="messageSource">
+<property name="basename" value="messages" />
+</bean>
+<bean id="multipartResolver" class="org.springframework.web.multipart.support.StandardServletMultipartResolver" />
+<mvc:resources mapping="resources/**" location="resources/" /> 
+</beans>
